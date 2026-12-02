@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Sikkerhedsregel (trin 5, 29.09): browseren kører kun sidens egne scripts og de godkendte undtagelser. Holdes rigtig af tests/tjek.js (tjek 11); ret med: node tests/tjek.js --ret-csp -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fxI/OMwIDZHWroIWGvdkj/9nVGsJSYZ2D4f6dNLWM1Q=' 'sha256-38SwHPiFnQ8yUKc71lUQ1i01lpCd8Clh+cXI9NYlxm0=' 'sha256-ptumz0ZS0JVP0Ee2v0AYN1x9Fiiq+yDzStmE02DAZC4=' 'sha256-df7Ssdh8kL9IOE4nEi0QvJ13TkmXm69eC6prEqNTYF8=' 'sha256-9reRczQjyqS3Bw5ij3R5Fj5rXbwvdlia+MBYWirh+zQ=' 'sha256-F4OZo2GvVzlqp2MRvqpcuc4B5HX/o2RONTMBgrnZRIA=' 'sha256-nTbjA6iJlBF89CZ5RebwalyCc0kct2mEOndZ5HDHAJE=' 'sha256-K3Ntd9BnffYa/ndSFSty+77yFmMfuzu5LAqkwDrjnQI=' https://gc.zgo.at/count.js; style-src 'unsafe-inline'; img-src 'self' https://radichcoaching.goatcounter.com/count; font-src 'self'; connect-src https://radichcoaching.goatcounter.com/count; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fxI/OMwIDZHWroIWGvdkj/9nVGsJSYZ2D4f6dNLWM1Q=' 'sha256-38SwHPiFnQ8yUKc71lUQ1i01lpCd8Clh+cXI9NYlxm0=' 'sha256-ptumz0ZS0JVP0Ee2v0AYN1x9Fiiq+yDzStmE02DAZC4=' 'sha256-df7Ssdh8kL9IOE4nEi0QvJ13TkmXm69eC6prEqNTYF8=' 'sha256-9reRczQjyqS3Bw5ij3R5Fj5rXbwvdlia+MBYWirh+zQ=' 'sha256-nTbjA6iJlBF89CZ5RebwalyCc0kct2mEOndZ5HDHAJE=' 'sha256-UV5BDpVEPDMggkaAz/BX6i/S60KqZjF5dRVcca1z1Fc=' https://gc.zgo.at/count.js; style-src 'unsafe-inline'; img-src 'self' https://radichcoaching.goatcounter.com/count; font-src 'self'; connect-src https://radichcoaching.goatcounter.com/count https://kontakt.radichcoaching.dk/send.php; base-uri 'none'; form-action https://kontakt.radichcoaching.dk/send.php">
   <title>Personlig træner i Lemvig og omegn — Radich Coaching</title>
   <!-- Delebillede (trin 4, 29.09): når siden deles i Messenger/Facebook/sms, vises billeder/delebillede.jpg (1200x630) med
        Rune og hero-sætningen. Muligt nu, fordi billederne er pakket ud af HTML-filen (før: data:-URI uden adresse). -->
@@ -664,6 +664,10 @@
     .form-privat { color: var(--lightgray); font-size: 13px; line-height: 1.6; margin-top: 16px; }
     .form-privat a { color: var(--lightgray); text-decoration: underline; text-underline-offset: 2px; }
     .form-privat a:hover { color: var(--white); }
+    .kontakt-valg { border: 0; padding: 0; margin: 0 0 18px; }
+    .kontakt-valg legend { margin-bottom: 6px; }
+    .kontakt-valg label { display: inline-flex; gap: 6px; align-items: center; padding: 8px 18px 8px 0; }
+    .form-group[hidden] { display: none; }
     .kontakt-form-status {
       margin-top: 20px; font-size: 14px; color: var(--accent);
     }
@@ -1234,37 +1238,30 @@
       </div>
 
       <div class="kontakt-right reveal">
-        <!-- RETTET (2026-09-02, publicerings-gennemgang): formularen havde
-             hverken en <form>-tag, en submit-handler eller nogen
-             afsendelses-mekanisme — "Send besked" var type="button" og
-             gjorde bogstaveligt talt ingenting.
-             Siden er 100% statisk (GitHub Pages, se CHANGELOG.md
-             "Domæneskift" + .github/workflows/deploy-pages.yml) — INGEN
-             server-side formular-behandling er mulig uden en ekstern
-             tjeneste (fx Formspree/Web3Forms), som kræver en konto Rune
-             selv skal oprette. Indtil videre bygger JS'en nedenfor i
-             stedet en mailto:-besked af felterne og åbner klientens eget
-             mail-program med den udfyldt, klar til afsendelse — ingen
-             ekstern konto nødvendigt, virker med det samme. Skriv til mig
-             hvis en "afsendes stille i baggrunden"-oplevelse ønskes i
-             stedet — det kræver en af de nævnte tjenester. -->
-        <form id="kontakt-form" aria-labelledby="kontakt-form-title">
+        <form id="kontakt-form" action="https://kontakt.radichcoaching.dk/send.php" method="post" aria-labelledby="kontakt-form-title">
           <h3 id="kontakt-form-title">Skriv til mig</h3>
           <p class="sub" id="kontakt-form-sub">Jeg svarer senest næste hverdag.</p>
           <div class="form-group">
             <label for="navn">Navn</label>
-            <input type="text" id="navn" name="navn" placeholder="Dit navn" autocomplete="name" required>
+            <input type="text" id="navn" name="navn" placeholder="Dit navn" autocomplete="name" maxlength="100" required pattern=".*\S.*">
+          </div>
+          <fieldset class="kontakt-valg">
+            <legend>Hvordan vil du helst kontaktes?</legend>
+            <label><input type="radio" name="svar" value="mail" checked> Mail</label>
+            <label><input type="radio" name="svar" value="telefon"> Telefon</label>
+          </fieldset>
+          <div class="form-group">
+            <label for="email">Din mailadresse</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254">
           </div>
           <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="din@email.dk" autocomplete="email" required>
+            <label for="telefon">Dit telefonnummer</label>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="30">
           </div>
           <div class="form-group">
             <label for="besked">Besked</label>
-            <textarea id="besked" name="besked" placeholder="Fortæl lidt om dig selv og hvad du leder efter..." required></textarea>
+            <textarea id="besked" name="besked" maxlength="4000" placeholder="Fortæl lidt om dig selv og hvad du leder efter..." required></textarea>
           </div>
-          <!-- Trin 5 (29.09): før knappen står, hvad der sker (før kom det først bagefter); under den, hvad oplysningerne bruges til -->
-          <p class="form-hjaelp">Din mail-app åbner med beskeden klar — du trykker selv send.</p>
           <button type="submit" class="form-submit">Send besked</button>
           <p class="form-privat">Jeg bruger kun dine oplysninger til at svare dig og evt. sende dig et tilbud. Læs mere i <a href="privatlivspolitik.html">privatlivspolitikken</a>.</p>
         </form>
@@ -1396,22 +1393,6 @@
     (function () { var e = document.getElementById('aar'); if (e) e.textContent = new Date().getFullYear(); })();
   </script>
   <script>
-    // "Skriv til mig" (trin 2, 29.09 — "one touch"; GENINDFØRT 05.10 efter Runes ønske "Skriv til mig skal bare være mail"): på en telefon (kun berøringsskærm
-    // uden mus) åbner heroens og Services' knap mailen direkte med emnet udfyldt (1 tryk). På en computer — og uden JavaScript — fører de stadig til Kontakt
-    // (formularen, mailadressen, Ring/SMS, Instagram), fordi et mail-link intet gør uden mailprogram. Kontakt-blokken er stadig ét tryk væk i menuen, så en
-    // telefon uden mailkonto (eller en indbygget browser, der ikke åbner mail) ikke er en blindgyde. Ingen data forlader telefonen. LÅST: tjek 6 kræver
-    // touch-vagten (matchMedia) — uden den ville computeren få et mail-link, der intet gør.
-    (function () {
-      if (!window.matchMedia || !window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
-      var mail = 'mailto:rune@radichcoaching.dk'
-        + '?subject=' + encodeURIComponent('Lad os tage en snak')
-        + '&body=' + encodeURIComponent('Hej Rune\n\nKort om mig, og hvad jeg gerne vil:\n\n');
-      Array.prototype.forEach.call(document.querySelectorAll('a.btn-primary[href="#kontakt"]'), function (a) {
-        a.setAttribute('href', mail);
-      });
-    })();
-  </script>
-  <script>
     // Tilgængelighed (05.10): rækken af app-skærme kan kun rulles under 769 px (swipe) — der er tabindex="0" et rigtigt tab-stop. På computer er der
     // intet at rulle, og tab-stoppet fører ingen steder hen, så det tages af dér (og sættes igen, hvis vinduet gøres smalt). Uden JavaScript
     // står tabindex="0" i HTML'en, som før.
@@ -1425,28 +1406,46 @@
     })();
   </script>
   <script>
-    // Kontakt-formular — siden er 100% statisk (GitHub Pages), så der er
-    // ingen server at sende POST-data til. Bygger i stedet en mailto:-
-    // besked af felterne og åbner besøgendes eget mail-program med den
-    // udfyldt, klar til afsendelse. Ingen ekstern konto/tjeneste nødvendig.
     (function () {
-      var form = document.getElementById('kontakt-form');
-      var statusEl = document.getElementById('kontakt-form-status');
-      if (!form || !statusEl) return;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var navn = form.elements['navn'].value.trim();
-        var email = form.elements['email'].value.trim();
-        var besked = form.elements['besked'].value.trim();
-        var subject = 'Henvendelse fra ' + navn;
-        var body = besked + '\n\n— ' + navn + ' (' + email + ')';
-        var mailtoUrl = 'mailto:rune@radichcoaching.dk'
-          + '?subject=' + encodeURIComponent(subject)
-          + '&body=' + encodeURIComponent(body);
-        window.location.href = mailtoUrl;
-        // Trin 5 (29.09): mailadressen står i kvitteringen, så ingen mister henvendelsen, hvis der ikke åbner noget
-        statusEl.textContent = 'Din mail-app åbner nu med beskeden klar — tryk send der. Åbner der ikke noget, så skriv direkte til rune@radichcoaching.dk.';
-        statusEl.classList.remove('error');
+      const form = document.getElementById('kontakt-form');
+      const status = document.getElementById('kontakt-form-status');
+      const button = form.querySelector('button[type="submit"]');
+      function showContactField() {
+        for (const [choice, name] of [['mail', 'email'], ['telefon', 'telefon']]) {
+          const field = form.elements[name];
+          const active = form.elements.svar.value === choice;
+          field.disabled = !active;
+          field.required = active;
+          field.parentElement.hidden = !active;
+        }
+      }
+      showContactField();
+      form.addEventListener('change', showContactField);
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (button.disabled) return;
+        button.disabled = true;
+        status.classList.remove('error');
+        status.textContent = 'Sender din besked …';
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST', body: new URLSearchParams(new FormData(form)),
+            headers: { Accept: 'application/json' }
+          });
+          const result = await response.json();
+          if (!response.ok || result.sent !== true) {
+            throw new Error(result.message || '');
+          }
+          form.reset();
+          showContactField();
+          status.textContent = 'Tak for din besked. Jeg svarer senest næste hverdag.';
+        } catch (error) {
+          status.classList.add('error');
+          status.textContent = error.message && error.message.startsWith('Kontrollér')
+            ? error.message : 'Afsendelsen kunne ikke bekræftes. Prøv igen senere, eller ring på 29 89 87 04.';
+        } finally {
+          button.disabled = false;
+        }
       });
     })();
   </script>
