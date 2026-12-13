@@ -55,15 +55,17 @@
     h1 { font-size: 26px; }
     table { font-size: 13px; }
   }
-#sundhed {display:none} #sundhed:target {display:block}
+  #sundhed, #opbevaring { scroll-margin-top: 20px; overflow-wrap: anywhere; }
+  #sundhed a, main a[href="#sundhed"], main a[href="#opbevaring"], main a[href^="mailto:"] { color: var(--accent); }
   </style>
 </head>
 <body>
   <header><a href="index.html">RC.</a></header>
   <main>
     <h1>Privatlivspolitik</h1>
-    <p class="updated">Senest opdateret: 2. december 2026</p>
+    <p class="updated">Senest opdateret: 13. december 2026</p>
 
+    <p><a href="#sundhed">Urdata og deling</a> · <a href="#opbevaring">Hvornår sletter vi dine data?</a></p>
     <h2>1. Dataansvarlig</h2>
     <p>
       Radich Coaching er dataansvarlig for de personoplysninger, der behandles i forbindelse med din brug
@@ -89,29 +91,33 @@
     <p>Det kan være kropsvægt, kropsmål som højde, eller Tanita-målinger af kropssammensætning, herunder vægt fra scanningen. Under Profil → Mine samtykker kan du se, hvilke målinger der hører til dit samtykke. Et nyt formål eller yderligere målinger kræver et nyt valg.</p>
     <p>Et nej giver fortsat adgang til dit program, træningsregistrering, sygdomsregistrering og beskeder. Rune bruger så ikke disse oplysninger til at tilpasse eller følge op på din træning. Du kan ændre analysevalget under Profil → Dine valg eller kontakte Rune. Vi gemmer svar, tidspunkt og den tekstudgave med aftalte målinger, som svaret gælder.</p>
     <p><strong>Adgang og deling.</strong> Kun du og Rune har adgang til dine individuelle målinger og noter som klient og coach. Radich Coaching sender ingen deltageroplysninger eller samlede rapporter fra appen til projektpartnere eller fonde. Du bestemmer selv, hvad du fortæller dem. Hvis du specifikt beder Rune dele noget for dig, aftaler I præcis hvilke oplysninger og med hvem. Deltagelse i et forløb giver heller ikke tilladelse til at dele billeder eller din historie.</p>
-    <section id="sundhed"><h3>Tal fra Apple Sundhed og Health Connect (valgfrit)</h3>
-    <p>Har du et ur eller en telefon, der måler dine skridt, træninger, søvn og puls, kan du i appen sige ja til, at appen henter
-    disse tal fra Sundhed på din iPhone eller Health Connect på din Android. Det er et <strong>eget, særskilt ja</strong>, som du
-    giver i appen. Det er frivilligt, og du kan bruge appen og få din coaching, uanset hvad du svarer.</p>
-    <p><strong>Hvad der hentes.</strong> Dine skridt, dine træninger (med varighed og, når dit ur har dem, afstand, højdemeter,
-    forbrændte kalorier og puls), din søvn, din hvilepuls og dit aktive kalorieforbrug. Appen henter dem, mens den er åben, og højst 30 dage tilbage.
-    Dine træninger kommer automatisk ind i din træningslog i appen, så du ikke selv skal logge dem, og du kan altid rette typen eller
-    slette en træning. Appen læser kun tallene og skriver aldrig noget i Sundhed eller Health Connect. Den er ikke medicinsk udstyr og
-    stiller ingen diagnoser.</p>
-    <p><strong>Hvad tallene bruges til.</strong> Kun din coaching: at se, hvor hårdt en træning faktisk var, hvor meget du bevæger
-    dig på en almindelig dag, og hvordan din søvn og hvilepuls udvikler sig. Det er de tal, din coach bruger, når han skal vurdere,
-    om du skal træne mere, mindre eller anderledes. Kun du og din coach kan se dem. De bruges ikke i AI-værktøjer, og de sælges eller
-    deles aldrig.</p>
-    <p><strong>Siger du nej.</strong> Så henter appen ingenting, og din coaching fortsætter som aftalt. Men uden disse tal mangler din
-    coach værdifulde oplysninger, som kan være afgørende for at vejlede dig præcist.</p>
-    <p><strong>Trækker du dit ja tilbage.</strong> Det kan du altid gøre i appen under &laquo;Mine samtykker&raquo;. Så stopper hentningen
-    med det samme, og alle tal, appen har hentet (fx puls, kalorier, afstand, tid, skridt og søvn), slettes hos Radich Coaching. De
-    træninger, appen har lagt ind i din træningslog, bliver stående som almindelige træninger, med træningstype og dato, det du selv
-    har tilføjet (fx note, billede og hvordan det gik) og din coachs svar. Vil du have en træning slettet, som din coach har
-    svaret på, så skriv til ham. Dine egne data i Sundhed eller Health Connect røres ikke.</p>
-    <p>Retsgrundlaget er dit udtrykkelige samtykke (art. 9, stk. 2, litra a). Har du allerede sagt ja til, at vi behandler dine
-    sundhedsdata i dit forløb, er der ikke noget, du skal gøre: ingen får henvendelsen om Sundhed og Health Connect, og intet hentes,
-    før du selv siger ja i appen.</p></section>
+    <section id="sundhed">
+    <h3>Urdata og dit privatliv</h3>
+    <p><strong>Du kan bruge urdata privat.</strong> Når du får adgang til urpiloten, er deling med Rune slået fra. Du vælger selv, hvad appen må læse på din telefon, og hvad Rune må se. Du kan også få coaching uden urdata.</p>
+    <p><strong>På din telefon</strong><br>
+    Appen læser de oplysninger, du giver adgang til i Apple Sundhed eller Health Connect. Urdata bruges til dit overblik og, hvis du ønsker det, til coaching. Du kan se din udvikling privat og hente ældre måneder, hvis oplysningerne er tilgængelige. Private noter bliver på telefonen i den app, hvor du har skrevet dem. De følger ikke automatisk med til en anden app eller telefon. Appen skriver ikke i din sundhedsapp.</p>
+    <p><strong>Hvis du deler med Rune</strong><br>
+    Under Profil → Mine urpas vælger du en fælles startdato og de grupper, du vil dele, så Rune kan tilpasse din træning. Dit valg gælder både tilgængelig historik fra datoen og nye data. De overføres automatisk til Radich Coaching, når appen synkroniserer.</p>
+    <p>Har du allerede valgt at dele, kan du blive bedt om at bekræfte “Del fra denne telefon”. Se først efter, hvilke grupper og hvilken dato der står på skærmen. Du kan slå deling fra uden at bekræfte.</p>
+    <ul>
+      <li><strong>Skridt</strong> – antal pr. dag og pr. pas.</li>
+      <li><strong>Træningspas</strong> – alle urpas med aktivitet, tidspunkt, varighed, distance og tempo, hvor det findes, samt kommentarer til de delte pas. Når du vurderer et delt urpas på Hjem, følger en ny note med. I Mine urpas kan du vælge “Behold kommentaren privat”. Ændringen gælder, når den er synkroniseret.</li>
+      <li><strong>Kalorier</strong> – aktivt forbrug, hvileforbrug og samlet forbrug pr. dag og pr. pas, når tallene findes.</li>
+      <li><strong>Søvn</strong> – søvnlængde pr. nat og udvikling over tid.</li>
+    </ul>
+    <p>Hvis du deler skridt eller kalorier, kan Rune også se aktivitet og starttidspunkt for de pas, hvor tallene er registreret. Det gælder også, hvis du har slået Træningspas fra.</p>
+    <p><strong>Du kan ændre dit valg</strong><br>
+    Slå en gruppe fra under Mine urpas. Når serveren har bekræftet ændringen, fjernes gruppens tal fra den aktive deling, også for tidligere dage. Det samme pas kan stadig være synligt via en anden valgt gruppe. Stopper du al deling, mister Rune adgangen til dine delte urpas og dagstal. Du kan fortsat se dine egne tal privat, så længe du har adgang til funktionen. Hvis forbindelsen svigter, skal du tjekke, at fravalget er gået igennem, når du er online igen.</p>
+    <p>Du beholder Runes svar, så længe din profil findes, også hvis du forlader urpiloten. Svarene kan indeholde oplysninger om dit pas. Almindelige registreringer i træningsloggen ændres ikke. Vil du stoppe selve læsningen, kan du også fjerne appens adgang i telefonens sundhedsindstillinger. Det sletter ikke tidligere delte data hos os.</p>
+    <p><strong>Kropsvægt er et særskilt valg</strong><br>
+    På iPhone kan du se din seneste vægt fra Apple Sundhed privat i øvelser. Hvis du også vælger “Gem Sundhedsvægt med øvelsen”, kan Rune se kiloene i de sæt, du gemmer. Et fravalg gælder fremtidige sæt. Tidligere sæt kan du selv rette eller slette.</p>
+    <p><strong>Opbevaring og sletning</strong><br>
+    Vi behandler urdata med dit udtrykkelige samtykke (databeskyttelsesforordningens artikel 6, stk. 1, litra a, og artikel 9, stk. 2, litra a). Vi gemmer de delte oplysninger til din coaching og Runes svar på din profil. Rune får besked om ændringer i dine delingsvalg. Vi gemmer op til 30 ændringer med tidspunkt, grupper og startdato, så vi kan følge dine valg. Historikken indeholder ingen måleværdier.</p>
+    <p>Når Rune markerer dit forløb som afsluttet, mister han straks adgangen til dine delte urdata. Ved nye afslutninger er fristen for sletning 30 kalenderdage. Har du allerede en frist fra den tidligere ordning, gælder den dato fortsat. Se <a href="#opbevaring">hvad vi sletter, og hvilke oplysninger vi gemmer længere</a>.</p>
+    <p>Sletning hos os ændrer ikke dine egne oplysninger i Apple Sundhed, Health Connect eller lokale kopier i appen på din telefon. Du kan bede om tidligere sletning hos os på <a href="mailto:rune@radichcoaching.dk">rune@radichcoaching.dk</a>.</p>
+    <p><strong>Hvis du bruger den tidligere urimport</strong><br>
+    Et tidligere ja til import giver ikke Rune adgang til de fire grupper. Du kan trække det gamle ja tilbage under Mine samtykker. Det ændrer ikke dine valg i Mine urpas. Hvis den tidligere import er aktiv for dig, har den sit eget samtykke. Importen kan også omfatte puls, hvilepuls og højdemeter. Den automatiske hentning dækker op til 30 dage. På iPhone kan du selv hente ældre historik. Trækker du samtykket tilbage under Mine samtykker, slettes de importerede sundhedstal hos os. Almindelige træninger, dine tilføjelser og coachsvar bliver stående.</p>
+    </section>
     <p><strong>Aldersgrænse.</strong> Du skal være fyldt 15 år for selv at give samtykke til, at vi behandler dine oplysninger.
     Er du yngre, skal den, der har forældremyndigheden over dig, give samtykket i stedet.</p>
 
@@ -157,12 +163,14 @@
 
     </div>
 
-    <h2>6. Opbevaringsperiode</h2>
-    <p>Vi opbevarer dine oplysninger, så længe du er aktiv klient, dvs. har et forløb eller klip, der kan
-    bruges, og i 3 måneder derefter, medmindre du beder om tidligere sletning, jf. afsnit 7.
-    Tilbud, dit JA, bekræftelsen, fakturaer og betalinger er regnskabsbilag og opbevares i 5 år efter
-    bogføringslovens krav.</p>
-    <p>Dit ja eller nej om skader, smerter og helbredsmæssige begrænsninger samt senere ændringer gemmes med dato og tekstversion på din klientprofil. Denne historik slettes fra appens aktive database, når profilen slettes. For de særskilte appvilkår og dit valg om Claude opbevarer vi dokumentation med klientnummer, svar, tekstversion og tidspunkt i op til 6 måneder efter profilsletning.</p>
+    <h2 id="opbevaring">6. Hvornår sletter vi dine data?</h2>
+    <p>Vi gemmer din profil, mens du har et aktivt forløb eller klip, du kan bruge.</p>
+    <p><strong>Nye afslutninger.</strong> Fristen for sletning er 30 kalenderdage efter den dato, hvor Rune afslutter dit forløb i appen. Vi bruger dansk dato. Rune får en påmindelse 7 dage før fristen. Appen sender ingen automatisk mail til dig.</p>
+    <p><strong>Allerede afsluttede forløb.</strong> Har du en sletedato fra den tidligere ordning på tre måneder, gælder den fortsat. Rune følger selv op på sletningen. Du kan få datoen oplyst eller bede om tidligere sletning på <a href="mailto:rune@radichcoaching.dk">rune@radichcoaching.dk</a>.</p>
+    <p><strong>Det sletter vi med profilen.</strong> Vi fjerner dine programmer, træningsregistreringer, beskeder, noter og målinger fra appens aktive database. Det gælder også kropsvægt, kropsmål, Tanita, delte urdata, Runes svar, historikken over urdeling og dine valg om helbredsoplysninger.</p>
+    <p><strong>Filer og tekniske fejl.</strong> Billeder, lyd og videoer i appen har samme frist. Hvis en teknisk fejl eller tvivl om, hvem en fil tilhører, forsinker sletningen, kontrollerer Rune det manuelt. Vi afslutter sletningen hurtigst muligt. Fristen starter ikke forfra.</p>
+    <p><strong>Sikkerhedskopier.</strong> Vi sletter også oplysningerne fra sikkerhedskopier, hvor det er teknisk muligt. Ellers kan de ligge i en ældre kopi, indtil den udløber eller overskrives. Ved gendannelse skal vi gennemføre sletningerne igen, før vi bruger oplysningerne.</p>
+    <p><strong>Det gemmer vi længere.</strong> For at dokumentere din godkendelse af appvilkårene og dit valg om AI gemmer vi klientnummer, svar, tekstversion og tidspunkt i op til 6 måneder efter profilsletning. Regnskabsbilag som fakturaer og dokumentation for betaling gemmer vi i 5 år fra udgangen af det regnskabsår, de vedrører.</p>
     <p>Skriver du til os, uden at det bliver til et forløb, sletter vi din henvendelse senest 6 måneder efter vores sidste
     kontakt.</p>
 
